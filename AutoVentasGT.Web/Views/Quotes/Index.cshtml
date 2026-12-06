@@ -1,0 +1,6 @@
+@model IEnumerable<Quote>
+@{ ViewData["Title"] = "Cotizaciones"; }
+<div class="heading"><h1>Cotizaciones</h1><a class="btn primary" asp-action="Create">+ Nueva cotización</a></div>
+<div class="panel"><div class="table-wrap"><table><thead><tr><th>No.</th><th>Cliente</th><th>Vendedor</th><th>Total</th><th>Estado</th><th></th></tr></thead><tbody>
+@foreach(var q in Model){<tr><td>#@q.Id</td><td>@q.Customer.FullName</td><td>@q.Seller?.FullName</td><td>Q @q.Total.ToString("N2")</td><td><span class="chip">@q.Status</span></td><td><a asp-action="Details" asp-route-id="@q.Id">Detalle</a></td></tr>}
+</tbody></table></div>@if(!Model.Any()){<p class="muted">Todavía no se han emitido cotizaciones.</p>}</div>

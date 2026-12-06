@@ -1,0 +1,11 @@
+@model ProspectForm
+@{ var editing = ViewContext.RouteData.Values["action"]?.ToString() == "Edit"; ViewData["Title"] = editing ? "Actualizar prospecto" : "Nuevo prospecto"; }
+<h1>@ViewData["Title"]</h1><div class="panel form-panel"><form method="post">@Html.AntiForgeryToken()
+<div asp-validation-summary="All" class="validation"></div>
+<label asp-for="Title">Oportunidad</label><input asp-for="Title" maxlength="120" />
+<label asp-for="CustomerId">Cliente</label><select asp-for="CustomerId" asp-items="ViewBag.ClientOptions"><option value="">Selecciona un cliente</option></select>
+<label asp-for="Stage">Etapa comercial</label><select asp-for="Stage"><option>Nuevo</option><option>Contactado</option><option>Negociación</option><option>Ganado</option><option>Perdido</option></select>
+@if (User.IsInRole("Administrador") || User.IsInRole("Gerente Comercial")) {
+<label asp-for="AssignedUserId">Responsable</label><select asp-for="AssignedUserId" asp-items="ViewBag.UserOptions"><option value="">Selecciona un usuario</option></select>
+} else { <input asp-for="AssignedUserId" type="hidden" /> }
+<div class="actions"><button class="btn primary" type="submit">Guardar</button><a class="btn" asp-action="Index">Cancelar</a></div></form></div>

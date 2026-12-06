@@ -1,0 +1,17 @@
+@model Quote
+@{ ViewData["Title"] = "Cotización"; }
+<div class="heading no-print"><h1>Cotización #@Model.Id</h1><div class="actions"><button class="btn" type="button" onclick="window.print()">Imprimir / PDF</button><a asp-action="Index" class="btn">Volver</a></div></div>
+<div class="panel quote-paper"><p class="eyebrow">AUTOVENTAS GT, S.A. · DEMOSTRACIÓN ACADÉMICA</p><h1>Cotización #@Model.Id</h1>
+<p><b>Cliente:</b> @Model.Customer.FullName<br/><b>Emisión:</b> @Model.CreatedUtc.ToLocalTime().ToString("dd/MM/yyyy HH:mm")<br/><b>Vendedor:</b> @Model.Seller?.FullName<br/><b>Estado:</b> @Model.Status</p>
+<table><thead><tr><th>Vehículo</th><th>VIN</th><th>Precio ofertado</th></tr></thead><tbody>
+@foreach (var line in Model.Lines){<tr><td>@line.Vehicle.Brand @line.Vehicle.Model (@line.Vehicle.Year)</td><td>@line.Vehicle.Vin</td><td>Q @line.OfferedPrice.ToString("N2")</td></tr>}
+</tbody></table><h2 class="total">Total: Q @Model.Total.ToString("N2")</h2>
+<p class="muted">Documento ficticio para evaluación académica. No constituye factura ni compromiso comercial real.</p></div>
+@if(Model.Status != "Aceptada" && Model.Status != "Rechazada") {
+<div class="panel no-print"><h2>Seguimiento comercial</h2><div class="actions">
+<form asp-action="ChangeStatus" asp-route-id="@Model.Id" method="post"><input type="hidden" name="status" value="Seguimiento"/><button type="submit" class="btn">Marcar seguimiento</button></form>
+<form asp-action="ChangeStatus" asp-route-id="@Model.Id" method="post"><input type="hidden" name="status" value="Rechazada"/><button type="submit" class="btn danger">Rechazar</button></form>
+@if(User.IsInRole("Administrador") || User.IsInRole("Gerente Comercial")){
+<form asp-action="ConfirmSale" asp-route-id="@Model.Id" method="post"><button type="submit" class="btn primary">Confirmar venta</button></form>}
+</div></div>}
+@if(Model.Sale is not null){<p class="alert success">Venta #@Model.Sale.Id registrada; el vehículo está marcado como vendido.</p>}

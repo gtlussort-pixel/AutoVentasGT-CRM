@@ -1,0 +1,26 @@
+name: CRM - Integración continua
+on:
+  push:
+  pull_request:
+jobs:
+  build_test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Preparar .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Restaurar dependencias
+        run: dotnet restore AutoVentasGT.sln
+      - name: Compilar en Release
+        run: dotnet build AutoVentasGT.sln --configuration Release --no-restore
+      - name: Pruebas automatizadas
+        run: dotnet test AutoVentasGT.Tests/AutoVentasGT.Tests.csproj --configuration Release --no-restore --no-build --logger "trx;LogFileName=crm-tests.trx"
+      - name: Publicar informe de pruebas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reporte-pruebas-crm
+          path: '**/crm-tests.trx'
+          if-no-files-found: warn

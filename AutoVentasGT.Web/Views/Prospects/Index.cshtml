@@ -1,0 +1,6 @@
+@model IEnumerable<Prospect>
+@{ ViewData["Title"] = "Prospectos"; }
+<div class="heading"><h1>Prospectos y oportunidades</h1><a asp-action="Create" class="btn primary">+ Nuevo prospecto</a></div>
+<div class="panel"><div class="table-wrap"><table><thead><tr><th>Oportunidad</th><th>Cliente</th><th>Etapa</th><th>Vendedor</th><th>Acción</th></tr></thead><tbody>
+@foreach (var p in Model) { <tr><td>@p.Title</td><td>@p.Customer.FullName</td><td><span class="chip">@p.Stage</span></td><td>@p.AssignedUser?.FullName</td><td><a asp-action="Edit" asp-route-id="@p.Id">Gestionar</a></td></tr> }
+</tbody></table></div>@if (!Model.Any()) { <p class="muted">No tienes prospectos asignados o aún no existen registros.</p> }</div>

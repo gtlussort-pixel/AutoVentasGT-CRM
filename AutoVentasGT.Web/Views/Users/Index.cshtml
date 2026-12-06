@@ -1,0 +1,8 @@
+@model List<UserRoleRow>
+@{ ViewData["Title"] = "Usuarios"; }
+<div class="heading"><h1>Usuarios y permisos</h1><a asp-action="Create" class="btn primary">+ Crear usuario</a></div>
+<div class="panel"><div class="table-wrap"><table><thead><tr><th>Nombre</th><th>Correo</th><th>Rol</th><th>Cambiar rol</th></tr></thead><tbody>
+@foreach(var entry in Model){<tr><td>@entry.User.FullName</td><td>@entry.User.Email</td><td><span class="chip">@entry.Role</span></td><td>
+<form asp-action="ChangeRole" method="post" class="inline-form"><input type="hidden" name="id" value="@entry.User.Id"/><select name="Role" aria-label="Nuevo rol"><option>Administrador</option><option>Gerente Comercial</option><option>Vendedor</option></select><button type="submit" class="btn">Aplicar</button></form>
+</td></tr>}
+</tbody></table></div><p class="muted">Los permisos se vuelven a evaluar al ingresar de nuevo. No es posible eliminar el último administrador.</p></div>

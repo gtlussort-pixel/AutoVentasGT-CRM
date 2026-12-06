@@ -1,0 +1,13 @@
+@model Customer
+@{ ViewData["Title"] = "Historial del cliente"; }
+<div class="heading"><div><h1>@Model.FullName</h1><p class="muted">@Model.Email · @Model.Phone · @Model.Category</p></div><a class="btn" asp-action="Index">Volver</a></div>
+<div class="panel"><h2>Historial de interacciones</h2>
+@if (!Model.Interactions.Any()) { <p class="muted">Sin interacciones registradas.</p> }
+@foreach (var i in Model.Interactions.OrderByDescending(x => x.OccurredUtc))
+{ <div class="history"><strong>@i.Channel</strong><small>@i.OccurredUtc.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</small><p>@i.Notes</p></div> }
+</div>
+<div class="panel"><h2>Registrar seguimiento</h2><form asp-action="AddInteraction" method="post">
+<input type="hidden" name="CustomerId" value="@Model.Id" />
+<label for="channel">Canal</label><select name="Channel" id="channel"><option>Llamada</option><option>Correo</option><option>Visita</option><option>WhatsApp</option></select>
+<label for="notes">Notas</label><textarea name="Notes" id="notes" rows="3" required maxlength="800"></textarea>
+<button class="btn primary" type="submit">Guardar interacción</button></form></div>

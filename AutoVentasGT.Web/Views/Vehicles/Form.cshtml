@@ -1,0 +1,12 @@
+@model VehicleForm
+@{ var editing = ViewContext.RouteData.Values["action"]?.ToString() == "Edit"; ViewData["Title"] = editing ? "Editar vehículo" : "Nuevo vehículo"; }
+<h1>@ViewData["Title"]</h1><div class="panel form-panel"><form method="post">@Html.AntiForgeryToken()
+<div asp-validation-summary="All" class="validation"></div>
+<label asp-for="Vin">Número de identificación VIN (17 caracteres)</label><input asp-for="Vin" minlength="17" maxlength="17" />
+<label asp-for="Brand">Marca</label><input asp-for="Brand" />
+<label asp-for="Model">Modelo</label><input asp-for="Model" />
+<label asp-for="Year">Año</label><input asp-for="Year" type="number" />
+<label asp-for="Price">Precio (Q)</label><input asp-for="Price" type="number" min="0.01" step="0.01" />
+<label asp-for="Status">Disponibilidad</label><select asp-for="Status"><option>Disponible</option><option>Reservado</option><option>Vendido</option></select>
+<label asp-for="Notes">Observaciones</label><textarea asp-for="Notes" rows="3"></textarea>
+<div class="actions"><button type="submit" class="btn primary">Guardar</button><a asp-action="Index" class="btn">Cancelar</a></div></form></div>

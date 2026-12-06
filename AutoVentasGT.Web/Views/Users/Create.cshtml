@@ -1,0 +1,8 @@
+@model UserForm
+@{ ViewData["Title"] = "Crear usuario"; }
+<h1>Crear usuario</h1><div class="panel form-panel"><form asp-action="Create" method="post"><div asp-validation-summary="All" class="validation"></div>
+<label asp-for="FullName">Nombre completo</label><input asp-for="FullName" />
+<label asp-for="Email">Correo</label><input asp-for="Email" />
+<label asp-for="Password">Contraseña temporal</label><input asp-for="Password" type="password" autocomplete="new-password" /><small>10+ caracteres, mayúscula, minúscula, número y símbolo.</small>
+<label asp-for="Role">Rol</label><select asp-for="Role"><option>Vendedor</option><option>Gerente Comercial</option><option>Administrador</option></select>
+<div class="actions"><button class="btn primary" type="submit">Crear cuenta</button><a asp-action="Index" class="btn">Cancelar</a></div></form></div>

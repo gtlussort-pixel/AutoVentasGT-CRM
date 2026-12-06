@@ -1,0 +1,14 @@
+@{ ViewData["Title"] = "Panel principal"; }
+<div class="heading"><div><p class="eyebrow">GESTIÓN COMERCIAL</p><h1>Panel principal</h1><p class="muted">Resumen de operaciones de AutoVentas GT</p></div></div>
+<section class="stats">
+    <div class="stat"><span>Clientes</span><strong>@ViewBag.Clients</strong></div>
+    <div class="stat"><span>Mis prospectos / total gerencial</span><strong>@ViewBag.Prospects</strong></div>
+    <div class="stat"><span>Vehículos disponibles</span><strong>@ViewBag.Available</strong></div>
+    <div class="stat"><span>Cotizaciones abiertas</span><strong>@ViewBag.Quotes</strong></div>
+    <div class="stat"><span>Ventas registradas</span><strong>@ViewBag.Sales</strong></div>
+</section>
+<section class="panel"><h2>Acciones rápidas</h2><div class="actions">
+    <a class="btn primary" asp-controller="Customers" asp-action="Create">Registrar cliente</a>
+    <a class="btn" asp-controller="Prospects" asp-action="Create">Nuevo prospecto</a>
+    <a class="btn" asp-controller="Quotes" asp-action="Create">Nueva cotización</a>
+</div><p class="muted">Para emitir cotizaciones necesitas al menos un cliente y un vehículo disponible. El usuario administrador puede crear usuarios y asignar roles.</p></section>

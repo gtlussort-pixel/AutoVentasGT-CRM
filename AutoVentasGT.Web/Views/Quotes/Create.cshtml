@@ -1,0 +1,8 @@
+@model QuoteForm
+@{ ViewData["Title"] = "Nueva cotización"; }
+<h1>Nueva cotización</h1><div class="panel form-panel"><form asp-action="Create" method="post"><div asp-validation-summary="All" class="validation"></div>
+<label asp-for="CustomerId">Cliente</label><select asp-for="CustomerId" asp-items="ViewBag.ClientOptions"><option value="">Selecciona cliente</option></select>
+<label asp-for="VehicleId">Vehículo disponible (identificado por VIN)</label><select asp-for="VehicleId" asp-items="ViewBag.VehicleOptions"><option value="">Selecciona vehículo</option></select>
+<p class="muted">El importe se calcula exclusivamente con el precio almacenado del vehículo. Esta versión permite una unidad por cotización.</p>
+<div class="actions"><button class="btn primary" type="submit">Emitir cotización</button><a asp-action="Index" class="btn">Cancelar</a></div>
+</form></div>

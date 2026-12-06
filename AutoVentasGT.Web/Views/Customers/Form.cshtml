@@ -1,0 +1,11 @@
+@model CustomerForm
+@{ var editing = ViewContext.RouteData.Values["action"]?.ToString() == "Edit"; ViewData["Title"] = editing ? "Editar cliente" : "Nuevo cliente"; }
+<div class="heading"><h1>@ViewData["Title"]</h1></div>
+<div class="panel form-panel"><form method="post">@Html.AntiForgeryToken()
+<div asp-validation-summary="All" class="validation"></div>
+<label asp-for="FullName">Nombre completo</label><input asp-for="FullName" maxlength="100"/><span asp-validation-for="FullName" class="validation"></span>
+<label asp-for="Email">Correo electrónico</label><input asp-for="Email"/><span asp-validation-for="Email" class="validation"></span>
+<label asp-for="Phone">Teléfono</label><input asp-for="Phone"/><span asp-validation-for="Phone" class="validation"></span>
+<label asp-for="Category">Categoría</label><select asp-for="Category"><option>Potencial</option><option>Frecuente</option><option>VIP</option></select>
+<div class="actions"><button class="btn primary" type="submit">Guardar</button><a class="btn" asp-action="Index">Cancelar</a></div>
+</form></div>

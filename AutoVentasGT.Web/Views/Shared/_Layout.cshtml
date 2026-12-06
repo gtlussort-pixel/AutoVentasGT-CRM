@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] · AutoVentas GT</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="topbar">
+        <div class="nav-wrap">
+            <a class="brand" asp-controller="Home" asp-action="Index"><span class="mark">AT</span> AutoVentas <b>GT</b></a>
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <nav aria-label="Navegación principal">
+                    <a asp-controller="Home" asp-action="Index">Inicio</a>
+                    <a asp-controller="Customers" asp-action="Index">Clientes</a>
+                    <a asp-controller="Prospects" asp-action="Index">Prospectos</a>
+                    <a asp-controller="Vehicles" asp-action="Index">Vehículos</a>
+                    <a asp-controller="Quotes" asp-action="Index">Cotizaciones</a>
+                    @if (User.IsInRole("Administrador") || User.IsInRole("Gerente Comercial"))
+                    {
+                        <a asp-controller="Reports" asp-action="Index">Reportes</a>
+                    }
+                    @if (User.IsInRole("Administrador"))
+                    {
+                        <a asp-controller="Users" asp-action="Index">Usuarios</a>
+                    }
+                </nav>
+                <div class="session"><small>@User.Identity?.Name</small>
+                    <form asp-controller="Account" asp-action="Logout" method="post"><button type="submit" class="btn ghost">Salir</button></form>
+                </div>
+            }
+        </div>
+    </header>
+    <main class="main-content">
+        @if (TempData["Ok"] is string ok) { <div role="status" class="alert success">@ok</div> }
+        @if (TempData["Error"] is string error) { <div role="alert" class="alert danger">@error</div> }
+        @RenderBody()
+    </main>
+    <footer class="footer">AutoVentas GT · CRM académico · Datos de demostración ficticios · 2026</footer>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,13 @@
+@model LoginForm
+@{ ViewData["Title"] = "Iniciar sesión"; }
+<div class="login-wrap"><div class="panel login-card">
+<p class="eyebrow">AUTOVENTAS GT</p><h1>Iniciar sesión</h1>
+<p class="muted">Accede al CRM con una cuenta autorizada.</p>
+<form asp-action="Login" method="post">
+    <div asp-validation-summary="All" class="validation"></div>
+    <label asp-for="Email">Correo electrónico</label><input asp-for="Email" autocomplete="username" />
+    <label asp-for="Password">Contraseña</label><input asp-for="Password" type="password" autocomplete="current-password" />
+    <button class="btn primary block" type="submit">Ingresar</button>
+</form>
+<p class="muted"><small>Cuenta inicial: admin@autoventasgt.local. Su contraseña se define en el equipo al iniciar por primera vez.</small></p>
+</div></div>
